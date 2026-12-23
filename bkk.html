@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แผนทริปกรุงเทพฯ 5 วัน 4 คืน (27–31 ธ.ค. 2569) — v6 หมู่บ้านอมรภัณฑ์นคร สวนสยาม</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --ink: #17202a;
+      --muted: #5d6d7e;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #e6f4f1;
+      --border: #e2e8f0;
+      --warn-bg: #fef9e7;
+      --warn-border: #eab308;
+      --lock-bg: #fef2f2;
+      --lock-ink: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 64px;
+      font-family: "Noto Sans Thai", "Sarabun", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header.hero {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 60%, #134e4a 100%);
+      color: #fff;
+      padding: 28px 32px;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(15, 118, 110, 0.18);
+      margin-bottom: 22px;
+    }
+    header.hero h1 { margin: 0 0 8px; font-size: 26px; font-weight: 700; }
+    header.hero p { margin: 0 0 16px; opacity: 0.94; font-size: 14.5px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .grid-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .stat-card .label { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+    .stat-card .value { font-size: 20px; font-weight: 700; color: var(--accent); }
+    .stat-card .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    section.card h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+      color: var(--ink);
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .control-group label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    select, input[type="number"], input[type="text"], input[type="time"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 13.5px;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .day-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: #fcfdfd;
+    }
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .day-title { font-weight: 700; font-size: 16px; color: var(--accent-dark); }
+    .day-meta { font-size: 12.5px; color: var(--muted); }
+    .return-banner {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+    .return-banner.late {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+    .stop-row {
+      display: grid;
+      grid-template-columns: 76px minmax(205px, 1.3fr) 1.65fr 100px 100px 38px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 860px) {
+      .stop-row {
+        grid-template-columns: 1fr;
+        background: #fff;
+        border: 1px solid var(--border);
+        padding: 10px;
+        border-radius: 10px;
+      }
+    }
+    .stop-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 5px 8px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .route-box {
+      font-size: 12.5px;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .dist-pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 4px;
+    }
+    .time-pill {
+      display: inline-block;
+      background: #f3e8ff;
+      color: #6b21a8;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 4px;
+    }
+    .cost-cell { text-align: right; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { background: var(--accent-soft); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; border-color: #94a3b8; color: #64748b; }
+    .btn-danger { border-color: #ef4444; color: #dc2626; padding: 6px 8px; }
+    .btn-danger:hover { background: #fef2f2; }
+    .day-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .time-ok { color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; padding: 4px 10px; border-radius: 8px; font-weight: 600; }
+    .time-full { color: var(--lock-ink); background: var(--lock-bg); border: 1px solid #fecaca; padding: 4px 10px; border-radius: 8px; font-weight: 600; }
+    .compat-box {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 12.5px;
+      color: #334155;
+    }
+    .compat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+    .chip-ok { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+    .chip-no { background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+    .custom-add-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; }
+    tr.total-row td { font-weight: 700; background: #f0fdfa; border-top: 2px solid var(--accent); }
+    .num { text-align: right; white-space: nowrap; }
+    .note {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>แผนทริปกรุงเทพฯ 5 วัน 4 คืน (27–31 ธ.ค. 2569) — v6</h1>
+      <p>ฐานที่พัก: <strong>หมู่บ้านอมรภัณฑ์นคร สวนสยาม</strong> ทุกวัน • ระบุเวลากลับทุกวัน • กรองตัวเลือกอัตโนมัติ (วันสุดท้ายอิงไฟลต์กลับ 21:50)</p>
+      <div class="badges">
+        <span class="badge">ผู้เดินทาง: 3 ท่าน (Backpacker)</span>
+        <span class="badge">ที่พัก: หมู่บ้านอมรภัณฑ์นคร สวนสยาม (4 คืน)</span>
+        <span class="badge">ขาไป 07:15 • ขากลับ 21:50</span>
+        <span class="badge">อัปเดต: ระบุชื่อหมู่บ้านทุกวัน</span>
+      </div>
+    </header>
+
+    <div class="grid-summary">
+      <div class="stat-card">
+        <div class="label">ระยะเดินทางรวม 5 วัน</div>
+        <div class="value" id="kpiKm">-</div>
+        <div class="sub">รวมขากลับหมู่บ้านอมรภัณฑ์นคร</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">ค่าเดินทางรวม 5 วัน</div>
+        <div class="value" id="kpiTransit">-</div>
+        <div class="sub">เปลี่ยนตามระยะ &amp; โหมด</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">ค่าเข้าชม/กิจกรรมรวม</div>
+        <div class="value" id="kpiTicket">-</div>
+        <div class="sub">ตามจุดที่เลือก</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">รวมทั้งหมด (ไม่รวมกิน/ช้อป)</div>
+        <div class="value" id="kpiGrand">-</div>
+        <div class="sub" id="kpiHotelNote">+ ที่พักตามกรอกจริง</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>ตั้งค่าทริป &amp; เพิ่มสถานที่ใหม่</h2>
+      <div class="controls-row">
+        <div class="control-group">
+          <label for="modeSelect">โหมดการเดินทาง</label>
+          <select id="modeSelect">
+            <option value="mixed" selected>ผสม (รถไฟฟ้า + Grab เฉพาะจุด)</option>
+            <option value="rail">รถไฟฟ้าล้วน (ประหยัดสุด)</option>
+            <option value="grab">Grab เป็นหลัก (สะดวกสุด)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="paxInput">จำนวนผู้เดินทาง (คน)</label>
+          <input type="number" id="paxInput" min="1" max="12" value="3" />
+        </div>
+        <div class="control-group">
+          <label for="flightInput">ค่าตั๋วเครื่องบินรวม (บาท)</label>
+          <input type="number" id="flightInput" min="0" step="100" value="8000" />
+        </div>
+        <div class="control-group">
+          <label for="hotelInput">ค่าที่พัก 4 คืนรวม (บาท)</label>
+          <input type="number" id="hotelInput" min="0" step="100" value="0" />
+        </div>
+        <div class="control-group">
+          <label for="targetReturnInput">เป้าหมายเวลากลับหมู่บ้าน (วัน 1–4)</label>
+          <input type="time" id="targetReturnInput" value="21:00" />
+        </div>
+      </div>
+
+      <div class="custom-add-box">
+        <input type="text" id="newPlaceName" placeholder="ชื่อสถานที่ใหม่" />
+        <input type="text" id="newPlaceRoute" placeholder="เส้นทางรถไฟฟ้า/ต่อรถ" />
+        <input type="number" id="newPlaceKm" placeholder="ระยะทาง (กม.)" value="18" min="1" />
+        <input type="number" id="newPlaceMins" placeholder="เวลาเที่ยว+เดินทาง (นาที)" value="180" min="30" />
+        <input type="number" id="newPlaceTicket" placeholder="ค่าเข้าชม/คน (บาท)" value="0" min="0" />
+        <button type="button" class="btn" id="addPlaceBtn">+ เพิ่มลง Dropdown</button>
+      </div>
+      <button type="button" class="btn" id="resetBtn" style="margin-top:10px;">รีเซ็ตแผนเริ่มต้น</button>
+    </section>
+
+    <section class="card">
+      <h2>แผนรายวัน (ฐาน: หมู่บ้านอมรภัณฑ์นคร สวนสยาม)</h2>
+      <div id="daysContainer"></div>
+    </section>
+
+    <section class="card">
+      <h2>สรุปเวลากลับ &amp; ค่าใช้จ่ายรายวัน</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>วัน</th>
+            <th>จุดหลักที่เลือก</th>
+            <th>เวลากลับถึงหมู่บ้านอมรภัณฑ์นคร / สนามบิน</th>
+            <th class="num">ระยะ (กม.)</th>
+            <th class="num">เดินทาง</th>
+            <th class="num">ค่าเข้าชม</th>
+          </tr>
+        </thead>
+        <tbody id="dailySummaryBody"></tbody>
+      </table>
+      <table style="margin-top: 14px;">
+        <tbody id="summaryBody"></tbody>
+      </table>
+      <div class="note">
+        <strong>หมายเหตุที่พักและเวลากลับ:</strong> ทุกคืนกลับมานอนที่ <strong>หมู่บ้านอมรภัณฑ์นคร สวนสยาม</strong> • วัน 1–4 คำนวณจากเวลาเริ่มออกเดินทาง บวกเวลาเที่ยว + ต่อรถ + เวลากลับถึงหมู่บ้าน • <strong>วันที่ 5 (31 ธ.ค.)</strong> อิงไฟลต์กลับ DMK 21:50 น.
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const HOME_NAME = "หมู่บ้านอมรภัณฑ์นคร สวนสยาม";
+    const DAY_BUDGET_MINS = 600;
+
+    let PLACES = [
+      { id: "siam_amazing", name: "สยามอะเมซิ่งพาร์ค (สวนสยาม)", zone: "east_park", fullDayLock: true, km: 4, travelMins: 15, stayMins: 465, route: "ใกล้หมู่บ้านอมรภัณฑ์นคร (เดิน/Grab สั้น)", railPerPax: 30, grabTrip: 120, ticketPerPax: 900, blockedWith: ["emerald_buddha", "wat_arun", "iconsiam", "baiyoke", "chatuchak"] },
+      { id: "fashion_island", name: "แฟชั่นไอส์แลนด์ / รามอินทรา", zone: "east_mall", fullDayLock: false, km: 9, travelMins: 25, stayMins: 180, route: "สายสีชมพู (วงแหวนรามอินทรา)", railPerPax: 45, grabTrip: 170, ticketPerPax: 0, blockedWith: ["emerald_buddha", "wat_arun"] },
+      { id: "jodd_fairs", name: "จ๊อดแฟร์ / พระราม 9", zone: "city", fullDayLock: false, km: 18, travelMins: 45, stayMins: 150, route: "สายสีชมพู → สายสีน้ำเงิน ลงพระราม 9", railPerPax: 90, grabTrip: 430, ticketPerPax: 0, blockedWith: [] },
+      { id: "baiyoke", name: "ตึกใบหยก (Baiyoke Sky)", zone: "city", fullDayLock: false, km: 21, travelMins: 50, stayMins: 180, route: "สายสีชมพู → ARL/สีเขียว (ราชปรารภ)", railPerPax: 95, grabTrip: 480, ticketPerPax: 700, blockedWith: [] },
+      { id: "siam_mbk", name: "สยามสแควร์ / MBK / เซ็นทรัลเวิลด์", zone: "city", fullDayLock: false, km: 22, travelMins: 50, stayMins: 180, route: "สายสีชมพู → สายสีเขียว ลงสยาม", railPerPax: 95, grabTrip: 460, ticketPerPax: 0, blockedWith: [] },
+      { id: "chatuchak", name: "ตลาดนัดจตุจักร", zone: "north", fullDayLock: false, km: 19, travelMins: 45, stayMins: 180, route: "สายสีชมพู → สายสีน้ำเงิน/เขียว หมอชิต", railPerPax: 85, grabTrip: 390, ticketPerPax: 0, blockedWith: [] },
+      { id: "yaowarat", name: "เยาวราช (ไชน่าทาวน์)", zone: "oldtown", fullDayLock: false, km: 25, travelMins: 60, stayMins: 150, route: "สายสีชมพู → สายสีน้ำเงิน วัดมังกร", railPerPax: 100, grabTrip: 520, ticketPerPax: 0, blockedWith: [] },
+      { id: "emerald_buddha", name: "วัดพระแก้ว / พระบรมมหาราชวัง", zone: "oldtown", fullDayLock: false, km: 28, travelMins: 70, stayMins: 180, route: "สายสีชมพู → สีน้ำเงิน (สนามไชย) → เดิน", railPerPax: 105, grabTrip: 560, ticketPerPax: 200, blockedWith: ["fashion_island"] },
+      { id: "wat_arun", name: "วัดอรุณฯ / ท่าเตียน", zone: "oldtown", fullDayLock: false, km: 29, travelMins: 70, stayMins: 150, route: "สายสีชมพู → สีน้ำเงิน → เรือข้ามฟาก", railPerPax: 110, grabTrip: 570, ticketPerPax: 100, blockedWith: ["fashion_island"] },
+      { id: "iconsiam", name: "ICONSIAM", zone: "river", fullDayLock: false, km: 30, travelMins: 75, stayMins: 180, route: "สายสีชมพู → สีเขียว/สายสีทอง", railPerPax: 115, grabTrip: 580, ticketPerPax: 0, blockedWith: [] },
+      { id: "dmk_airport", name: "สนามบินดอนเมือง (DMK)", zone: "airport", fullDayLock: false, km: 24, travelMins: 60, stayMins: 90, route: "สายสีชมพู → สายสีแดง ลงดอนเมือง", railPerPax: 80, grabTrip: 420, ticketPerPax: 0, blockedWith: [] }
+    ];
+
+    const INITIAL_DAYS = [
+      { day: "วันที่ 1 (อา. 27 ธ.ค. 2569)", startMins: 10*60 + 30, isDepartureDay: false, note: `08:45 ถึง DMK → เข้า${HOME_NAME}`, stops: ["fashion_island", "jodd_fairs"] },
+      { day: "วันที่ 2 (จ. 28 ธ.ค. 2569)", startMins: 9*60, isDepartureDay: false, note: `จาก${HOME_NAME} → โซนเมืองเก่า & ริมน้ำ (แต่งกายสุภาพ)`, stops: ["emerald_buddha", "yaowarat"] },
+      { day: "วันที่ 3 (อ. 29 ธ.ค. 2569)", startMins: 9*60 + 30, isDepartureDay: false, note: `จาก${HOME_NAME} → เครื่องเล่น & สวนน้ำเต็มวัน`, stops: ["siam_amazing"] },
+      { day: "วันที่ 4 (พ. 30 ธ.ค. 2569)", startMins: 9*60 + 30, isDepartureDay: false, note: `จาก${HOME_NAME} → ช้อปปิ้ง / จุดชมวิว / ของฝาก`, stops: ["siam_mbk", "baiyoke"] },
+      { day: "วันที่ 5 (พฤ. 31 ธ.ค. 2569)", startMins: 9*60 + 30, isDepartureDay: true, note: `เช็กเอาต์${HOME_NAME} → เก็บตก & 21:50 บินกลับ HKT`, stops: ["chatuchak", "dmk_airport"] }
+    ];
+
+    let daysState = JSON.parse(JSON.stringify(INITIAL_DAYS));
+    const fmt = n => Math.round(n).toLocaleString("th-TH") + " บาท";
+    const minsToHHMM = m => {
+      const clamped = ((m % 1440) + 1440) % 1440;
+      const h = String(Math.floor(clamped / 60)).padStart(2, "0");
+      const min = String(clamped % 60).padStart(2, "0");
+      return `${h}:${min} น.`;
+    };
+
+    function isCompatible(candidate, currentStops, selfIdx) {
+      const others = currentStops.filter((_, idx) => idx !== selfIdx);
+      for (const oid of others) {
+        const other = PLACES.find(p => p.id === oid);
+        if (!other) continue;
+        if (other.fullDayLock && candidate.id !== other.id) return { ok: false, reason: "เวลาเต็ม (สวนสยาม)" };
+        if (candidate.fullDayLock && others.length > 0) return { ok: false, reason: "ต้องใช้วันว่างเต็มวัน" };
+        if ((other.blockedWith || []).includes(candidate.id) || (candidate.blockedWith || []).includes(other.id)) {
+          return { ok: false, reason: "เวลาไม่ทันกัน" };
+        }
+      }
+      const otherMins = others.reduce((acc, oid) => {
+        const p = PLACES.find(x => x.id === oid);
+        return acc + (p ? p.travelMins + p.stayMins : 0);
+      }, 0);
+      if (otherMins + candidate.travelMins + candidate.stayMins > DAY_BUDGET_MINS + 120) {
+        return { ok: false, reason: "เวลาเกินเพดานวัน" };
+      }
+      return { ok: true, reason: "" };
+    }
+
+    function calcTransit(place, mode, pax, isFirst) {
+      const factor = isFirst ? 1.0 : 0.65;
+      const rail = place.railPerPax * pax * factor;
+      const grab = place.grabTrip * Math.ceil(pax / 3) * factor;
+      if (mode === "rail") return Math.round(rail);
+      if (mode === "grab") return Math.round(grab);
+      return Math.round(rail * 0.85 + grab * 0.25);
+    }
+
+    function render() {
+      const mode = document.getElementById("modeSelect").value;
+      const pax = Math.max(1, parseInt(document.getElementById("paxInput").value || "3", 10));
+      const flight = Math.max(0, parseFloat(document.getElementById("flightInput").value || "0"));
+      const hotel = Math.max(0, parseFloat(document.getElementById("hotelInput").value || "0"));
+      const targetReturnStr = document.getElementById("targetReturnInput").value || "21:00";
+      const [trH, trM] = targetReturnStr.split(":").map(Number);
+      const targetReturnMins = (trH || 21) * 60 + (trM || 0);
+
+      const container = document.getElementById("daysContainer");
+      const dailySummaryBody = document.getElementById("dailySummaryBody");
+      container.innerHTML = "";
+      dailySummaryBody.innerHTML = "";
+
+      let totalKm = 0, totalTransit = 0, totalTicket = 0;
+
+      daysState.forEach((d, dIdx) => {
+        const hasFullDayLock = d.stops.some(id => (PLACES.find(p => p.id === id) || {}).fullDayLock);
+        let dayKm = 0, dayTransit = 0, dayTicket = 0, dayMins = 0;
+        let cursorMins = d.startMins;
+
+        const stopsHtml = d.stops.map((stopId, sIdx) => {
+          const place = PLACES.find(p => p.id === stopId) || PLACES[0];
+          const km = Math.round(place.km * (sIdx === 0 ? 2 : 1.1));
+          const transit = calcTransit(place, mode, pax, sIdx === 0);
+          const ticket = place.ticketPerPax * pax;
+
+          const arriveMins = cursorMins + place.travelMins;
+          const departMins = arriveMins + place.stayMins;
+          cursorMins = departMins;
+
+          dayKm += km; dayTransit += transit; dayTicket += ticket;
+          dayMins += place.travelMins + place.stayMins;
+
+          const opts = PLACES.map(p => {
+            const check = isCompatible(p, d.stops, sIdx);
+            const dis = (!check.ok && p.id !== stopId) ? "disabled" : "";
+            const suffix = (!check.ok && p.id !== stopId) ? ` — (${check.reason})` : "";
+            return `<option value="${p.id}" ${p.id === stopId ? "selected" : ""} ${dis}>${p.name}${suffix}</option>`;
+          }).join("");
+
+          return `
+            <div class="stop-row">
+              <div class="stop-tag">จุดที่ ${sIdx + 1}</div>
+              <select class="stop-select" data-day="${dIdx}" data-stop="${sIdx}">${opts}</select>
+              <div class="route-box">
+                <span class="time-pill">${minsToHHMM(arriveMins)} – ${minsToHHMM(departMins)}</span>
+                <span class="dist-pill">~${km} กม.</span><br>
+                ${sIdx === 0 ? `จาก${HOME_NAME}: ` : "ต่อไป: "}${place.route}
+              </div>
+              <div class="cost-cell">${fmt(transit)}</div>
+              <div class="cost-cell">${fmt(ticket)}</div>
+              <button type="button" class="btn btn-danger del-stop" data-day="${dIdx}" data-stop="${sIdx}" ${d.stops.length <= 1 ? "disabled" : ""}>✕</button>
+            </div>
+          `;
+        }).join("");
+
+        const lastPlace = PLACES.find(p => p.id === d.stops[d.stops.length - 1]) || PLACES[0];
+        const returnTravelMins = d.isDepartureDay ? 35 : Math.max(20, Math.round(lastPlace.travelMins * 0.9));
+        const returnArriveMins = cursorMins + returnTravelMins;
+
+        totalKm += dayKm; totalTransit += dayTransit; totalTicket += dayTicket;
+
+        const allowedList = [];
+        const blockedList = [];
+        PLACES.forEach(p => {
+          if (d.stops.includes(p.id)) return;
+          const check = isCompatible(p, [...d.stops, p.id], d.stops.length);
+          if (check.ok) allowedList.push(p.name);
+          else blockedList.push(`${p.name} (${check.reason})`);
+        });
+
+        const statusBadge = hasFullDayLock
+          ? `<span class="time-full">เวลาเต็มทั้งวัน (ล็อกจุดเพิ่ม)</span>`
+          : `<span class="time-ok">ใช้เวลา ~${Math.round(dayMins / 60 * 10) / 10} ชม. / วัน</span>`;
+
+        const isLate = d.isDepartureDay ? (returnArriveMins > 21*60 + 20) : (returnArriveMins > targetReturnMins);
+        const returnText = d.isDepartureDay
+          ? `เวลากลับถึง DMK: <strong>${minsToHHMM(returnArriveMins)}</strong> (ไฟลต์ออก 21:50 น. ${isLate ? "— เสี่ยงไม่ทัน!" : "— ทันเวลา"})`
+          : `เวลากลับถึง${HOME_NAME}: <strong>${minsToHHMM(returnArriveMins)}</strong> (เป้า ${targetReturnStr} น. ${isLate ? "— เกินเป้า" : "— ตามเป้า"})`;
+
+        const card = document.createElement("div");
+        card.className = "day-card";
+        card.innerHTML = `
+          <div class="day-header">
+            <div>
+              <div class="day-title">${d.day}</div>
+              <div class="day-meta">${d.note} • ระยะทางวันนี้ ~${dayKm} กม.</div>
+            </div>
+            <div>${statusBadge}</div>
+          </div>
+          <div class="return-banner ${isLate ? "late" : ""}">
+            <span>${returnText}</span>
+            <span>กลับผ่าน: ${d.isDepartureDay ? "สายสีแดง / ทางด่วน → DMK" : `${lastPlace.route} → ${HOME_NAME}`}</span>
+          </div>
+          ${stopsHtml}
+          <div class="compat-box">
+            <div><strong>ไปต่อได้อีกในวันนี้:</strong></div>
+            <div class="compat-chips">
+              ${allowedList.length ? allowedList.map(n => `<span class="chip-ok">+ ${n}</span>`).join("") : `<span class="chip-no">ไม่มีจุดที่เพิ่มได้แล้ว</span>`}
+            </div>
+            ${blockedList.length ? `<div style="margin-top:6px;"><strong>ตัดออกอัตโนมัติ:</strong> ${blockedList.join(", ")}</div>` : ""}
+          </div>
+          <div class="day-footer">
+            <button type="button" class="btn add-stop" data-day="${dIdx}" ${hasFullDayLock || allowedList.length === 0 ? "disabled" : ""}>+ เพิ่มจุดในวันนี้</button>
+            <div><strong>รวมวันนี้:</strong> ~${dayKm} กม. • เดินทาง ${fmt(dayTransit)} • ค่าเข้าชม ${fmt(dayTicket)}</div>
+          </div>
+        `;
+        container.appendChild(card);
+
+        const names = d.stops.map(id => (PLACES.find(p => p.id === id) || {}).name).join(" → ");
+        dailySummaryBody.innerHTML += `
+          <tr>
+            <td><strong>${d.day}</strong></td>
+            <td>${names}</td>
+            <td>${minsToHHMM(returnArriveMins)} ${d.isDepartureDay ? "(DMK)" : `(${HOME_NAME})`}</td>
+            <td class="num">${dayKm}</td>
+            <td class="num">${fmt(dayTransit)}</td>
+            <td class="num">${fmt(dayTicket)}</td>
+          </tr>
+        `;
+      });
+
+      document.querySelectorAll(".stop-select").forEach(sel => {
+        sel.addEventListener("change", e => {
+          const dIdx = parseInt(e.target.dataset.day, 10);
+          const sIdx = parseInt(e.target.dataset.stop, 10);
+          daysState[dIdx].stops[sIdx] = e.target.value;
+          render();
+        });
+      });
+
+      document.querySelectorAll(".add-stop").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const dIdx = parseInt(e.target.dataset.day, 10);
+          const current = daysState[dIdx].stops;
+          const candidate = PLACES.find(p => !current.includes(p.id) && isCompatible(p, [...current, p.id], current.length).ok);
+          if (candidate) {
+            current.push(candidate.id);
+            render();
+          }
+        });
+      });
+
+      document.querySelectorAll(".del-stop").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const dIdx = parseInt(e.target.dataset.day, 10);
+          const sIdx = parseInt(e.target.dataset.stop, 10);
+          if (daysState[dIdx].stops.length > 1) {
+            daysState[dIdx].stops.splice(sIdx, 1);
+            render();
+          }
+        });
+      });
+
+      const grand = flight + totalTransit + totalTicket + hotel;
+      document.getElementById("kpiKm").textContent = `${totalKm} กม.`;
+      document.getElementById("kpiTransit").textContent = fmt(totalTransit);
+      document.getElementById("kpiTicket").textContent = fmt(totalTicket);
+      document.getElementById("kpiGrand").textContent = fmt(grand);
+      document.getElementById("kpiHotelNote").textContent = hotel > 0 ? "รวมที่พักแล้ว" : "+ ที่พักตามกรอกจริง";
+
+      document.getElementById("summaryBody").innerHTML = `
+        <tr><td>ตั๋วเครื่องบินไป-กลับ (${pax} คน)</td><td class="num">${fmt(flight)}</td></tr>
+        <tr><td>ระยะทางรวม 5 วัน (ประมาณการ)</td><td class="num">${totalKm} กม.</td></tr>
+        <tr><td>ค่าเดินทางรวม 5 วัน (${mode === "rail" ? "รถไฟฟ้าล้วน" : mode === "grab" ? "Grab เป็นหลัก" : "ผสม"})</td><td class="num">${fmt(totalTransit)}</td></tr>
+        <tr><td>ค่าเข้าชม / กิจกรรมรวม</td><td class="num">${fmt(totalTicket)}</td></tr>
+        <tr><td>ค่าที่พัก ${HOME_NAME} (4 คืน)</td><td class="num">${hotel > 0 ? fmt(hotel) : "ยังไม่ได้กรอก"}</td></tr>
+        <tr class="total-row"><td>รวมทั้งหมด (ยังไม่รวมค่าอาหาร/ช้อปปิ้ง)</td><td class="num">${fmt(grand)}</td></tr>
+      `;
+    }
+
+    document.getElementById("addPlaceBtn").addEventListener("click", () => {
+      const name = document.getElementById("newPlaceName").value.trim();
+      if (!name) return;
+      const route = document.getElementById("newPlaceRoute").value.trim() || "รถไฟฟ้า / Grab ตามสะดวก";
+      const km = Math.max(1, parseFloat(document.getElementById("newPlaceKm").value || "18"));
+      const mins = Math.max(30, parseFloat(document.getElementById("newPlaceMins").value || "180"));
+      const ticketPerPax = Math.max(0, parseFloat(document.getElementById("newPlaceTicket").value || "0"));
+      PLACES.push({
+        id: "custom_" + Date.now(),
+        name, zone: "custom", fullDayLock: false,
+        km, travelMins: Math.min(90, Math.round(mins * 0.3)), stayMins: Math.max(60, Math.round(mins * 0.7)),
+        route, railPerPax: Math.round(km * 4.5), grabTrip: Math.round(km * 22), ticketPerPax, blockedWith: []
+      });
+      document.getElementById("newPlaceName").value = "";
+      document.getElementById("newPlaceRoute").value = "";
+      render();
+    });
+
+    ["modeSelect", "paxInput", "flightInput", "hotelInput", "targetReturnInput"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      daysState = JSON.parse(JSON.stringify(INITIAL_DAYS));
+      document.getElementById("modeSelect").value = "mixed";
+      document.getElementById("paxInput").value = "3";
+      document.getElementById("flightInput").value = "8000";
+      document.getElementById("hotelInput").value = "0";
+      document.getElementById("targetReturnInput").value = "21:00";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
